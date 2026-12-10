@@ -1,0 +1,6 @@
+{
+  "name": "AURORA TORREFAÇÃO — Cafés de Altitude",
+  "description": "Do Cerrado Mineiro à xícara, cada grão conta uma história. Cafés especiais colhidos entre 1.150m e 1.300m de altitude.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
