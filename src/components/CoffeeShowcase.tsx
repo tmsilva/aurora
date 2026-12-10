@@ -10,16 +10,56 @@ import {
   BrewMethodId,
   COFFEE_LOTS,
   CoffeeLot,
+  ROAST_SCALE,
+  RoastTone,
   SENSORY_FILTERS,
   SensoryCategory,
 } from '../data/coffees';
 import { BREWING_METHODS } from '../data/brewingMethods';
+import { CoffeeImage } from './CoffeeImage';
 
 interface CoffeeShowcaseProps {
   onSelectLotForBrew: (methodId: BrewMethodId, volumeMl: number) => void;
 }
 
 const EASE_EDITORIAL = [0.16, 1, 0.3, 1] as const;
+
+const RoastSpectrumIndicator: React.FC<{
+  roastLevel: string;
+  roastTone: RoastTone;
+}> = ({ roastLevel, roastTone }) => {
+  return (
+    <div className="flex items-center justify-between gap-3 py-2.5 px-3 rounded-xl bg-[#F7F3EE]/80 border border-[#231915]/8">
+      <div className="flex items-center gap-2 text-xs">
+        <span className="text-[#6B584C]">Grau de Torra:</span>
+        <span className="font-semibold text-[#231915]">
+          {roastLevel.replace('Torra ', '')}
+        </span>
+      </div>
+      <div
+        className="flex items-center gap-1.5"
+        aria-label={`Escala de torra: ${roastLevel}`}
+      >
+        {ROAST_SCALE.map((step) => {
+          const isCurrent = step.tone === roastTone;
+          return (
+            <span
+              key={step.tone}
+              title={`Torra ${step.label}`}
+              className={`inline-block rounded-full transition-transform duration-200 ${
+                isCurrent
+                  ? 'w-3.5 h-3.5 ring-2 ring-[#C25934]/45 ring-offset-1 ring-offset-[#F7F3EE] scale-110'
+                  : 'w-2.5 h-2.5 opacity-45'
+              }`}
+              style={{ backgroundColor: step.color }}
+              aria-hidden="true"
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+};
 
 const AttributeMeter: React.FC<{
   label: string;
@@ -79,7 +119,7 @@ interface CoffeeCardProps {
 const CoffeeCard: React.FC<CoffeeCardProps> = ({ lot, index, onOpenModal }) => {
   const mouseX = useMotionValue(-200);
   const mouseY = useMotionValue(-200);
-  const spotlight = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(217, 155, 82, 0.22), rgba(194, 89, 52, 0.08) 45%, transparent 72%)`;
+  const spotlight = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, rgba(217, 155, 82, 0.2), rgba(194, 89, 52, 0.08) 45%, transparent 72%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -101,86 +141,83 @@ const CoffeeCard: React.FC<CoffeeCardProps> = ({ lot, index, onOpenModal }) => {
         ease: EASE_EDITORIAL,
       }}
       onMouseMove={handleMouseMove}
-      className="group relative overflow-hidden bg-[#EFE8DF]/75 hover:bg-[#EFE8DF] border border-[#231915]/10 hover:border-[#C25934]/45 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 hover:shadow-[0_20px_44px_-18px_rgba(194,89,52,0.22)]"
+      className="group relative overflow-hidden bg-[#EFE8DF]/75 hover:bg-[#EFE8DF] border border-[#231915]/10 hover:border-[#C25934]/45 rounded-2xl p-5 sm:p-7 flex flex-col justify-between transition-colors duration-200 hover:shadow-[0_20px_44px_-18px_rgba(194,89,52,0.22)]"
     >
       {/* Interactive Copper-Honey Spotlight following mouse inside card */}
       <motion.div
         style={{ background: spotlight }}
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
         aria-hidden="true"
       />
 
-      {/* Subtle decorative roasted bean motif revealing on hover */}
-      <svg
-        viewBox="0 0 64 64"
-        fill="none"
-        className="pointer-events-none absolute -right-4 -bottom-4 w-28 h-28 opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100 rotate-12 group-hover:rotate-0 transition-all duration-500 text-[#C25934]/[0.07]"
-        aria-hidden="true"
-      >
-        <ellipse cx="32" cy="32" rx="22" ry="28" fill="currentColor" />
-        <path
-          d="M32 6 C25 22, 39 42, 32 58"
-          stroke="#EFE8DF"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-      </svg>
-
-      <div className="space-y-5 relative z-10">
-        {/* Quiet Unboxed Metadata Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B584C]">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-[#231915] font-medium">
-              {lot.lotCode}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums">{lot.altitude}</span>
-            <span aria-hidden="true">·</span>
-            <span>{lot.process}</span>
-          </div>
-          <span className="font-mono font-medium text-[#C25934] tabular-nums">
-            {lot.scaScore} pts SCA
-          </span>
+      {/* Studio Coffee Photography Frame */}
+      <div className="relative z-10">
+        <div className="aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#231915] border border-[#231915]/10 mb-5">
+          <CoffeeImage
+            src={lot.image}
+            alt={lot.imageAlt}
+            fallbackTitle={lot.title}
+            fallbackSubtitle={`${lot.altitude} · ${lot.process}`}
+            className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
+          />
         </div>
 
-        {/* Title & Roast Level */}
-        <div className="space-y-2">
-          <h3 className="font-serif text-2xl font-semibold text-[#231915] leading-snug group-hover:text-[#C25934] transition-colors duration-200">
-            {lot.title}
-          </h3>
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[#231915]">
-            <span className="font-medium text-[#C25934]">{lot.roastLevel}</span>
-            <span aria-hidden="true" className="text-[#6B584C]">
-              —
-            </span>
-            <span className="text-[#6B584C]">
-              {lot.sensoryNotes.join(' · ')}
+        <div className="space-y-4">
+          {/* Quiet Unboxed Metadata Header */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B584C]">
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[#231915] font-medium">
+                {lot.lotCode}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono tabular-nums">{lot.altitude}</span>
+              <span aria-hidden="true">·</span>
+              <span>{lot.process}</span>
+            </div>
+            <span className="font-mono font-medium text-[#C25934] tabular-nums">
+              {lot.scaScore} pts SCA
             </span>
           </div>
-        </div>
 
-        {/* Sensory Attribute Meters with animated ripple fill */}
-        <div className="pt-4 border-t border-[#231915]/10 grid grid-cols-3 gap-4">
-          <AttributeMeter
-            label="Corpo"
-            value={lot.attributes.body}
-            delayBase={0.05}
+          {/* Title & Sensory Tasting Notes */}
+          <div className="space-y-1.5">
+            <h3 className="font-serif text-2xl font-semibold text-[#231915] leading-snug group-hover:text-[#C25934] transition-colors duration-200">
+              {lot.title}
+            </h3>
+            <p className="text-sm text-[#6B584C]">
+              Notas: {lot.sensoryNotes.join(' · ')}
+            </p>
+          </div>
+
+          {/* Visual Roast Degree Indicator */}
+          <RoastSpectrumIndicator
+            roastLevel={lot.roastLevel}
+            roastTone={lot.roastTone}
           />
-          <AttributeMeter
-            label="Acidez"
-            value={lot.attributes.acidity}
-            delayBase={0.12}
-          />
-          <AttributeMeter
-            label="Doçura"
-            value={lot.attributes.sweetness}
-            delayBase={0.19}
-          />
+
+          {/* Sensory Attribute Meters with animated ripple fill */}
+          <div className="pt-3 grid grid-cols-3 gap-4">
+            <AttributeMeter
+              label="Corpo"
+              value={lot.attributes.body}
+              delayBase={0.05}
+            />
+            <AttributeMeter
+              label="Acidez"
+              value={lot.attributes.acidity}
+              delayBase={0.12}
+            />
+            <AttributeMeter
+              label="Doçura"
+              value={lot.attributes.sweetness}
+              delayBase={0.19}
+            />
+          </div>
         </div>
       </div>
 
       {/* Card Action Footer */}
-      <div className="relative z-10 mt-7 pt-5 border-t border-[#231915]/10 flex items-center justify-between gap-4">
+      <div className="relative z-10 mt-6 pt-5 border-t border-[#231915]/10 flex items-center justify-between gap-4">
         <div>
           <span className="font-mono text-lg font-medium text-[#231915] tabular-nums">
             R$ {lot.price250g},00
@@ -218,7 +255,10 @@ export const CoffeeShowcase: React.FC<CoffeeShowcaseProps> = ({
       : COFFEE_LOTS.filter((lot) => lot.categories.includes(activeFilter));
 
   return (
-    <section id="graos" className="py-20 sm:py-28 border-t border-[#231915]/10">
+    <section
+      id="graos"
+      className="py-20 sm:py-28 border-t border-[#231915]/10"
+    >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         {/* Section Heading & Filter Bar */}
         <motion.div
@@ -236,8 +276,8 @@ export const CoffeeShowcase: React.FC<CoffeeShowcaseProps> = ({
               Microlotes sazonais de altitude elevada
             </h2>
             <p className="text-sm sm:text-base text-[#6B584C] leading-relaxed">
-              Filtre pelo perfil sensorial desejado e explore a ficha técnica
-              completa de cada fazenda parceira no Cerrado Mineiro.
+              Filtre pelo perfil sensorial desejado e explore o grau de torra,
+              notas de xícara e ficha técnica completa de cada fazenda parceira.
             </p>
           </div>
 
@@ -387,9 +427,20 @@ export const CoffeeShowcase: React.FC<CoffeeShowcaseProps> = ({
                 </div>
 
                 <div className="py-6 space-y-6">
-                  <p className="text-sm sm:text-base text-[#231915]/90 leading-relaxed">
-                    {selectedLot.editorialDescription}
-                  </p>
+                  {/* Modal Coffee Visual + Story */}
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                    <div className="sm:col-span-5 aspect-[4/3] rounded-xl overflow-hidden border border-[#231915]/10 bg-[#231915]">
+                      <CoffeeImage
+                        src={selectedLot.image}
+                        alt={selectedLot.imageAlt}
+                        fallbackTitle={selectedLot.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <p className="sm:col-span-7 text-sm sm:text-base text-[#231915]/90 leading-relaxed">
+                      {selectedLot.editorialDescription}
+                    </p>
+                  </div>
 
                   {/* Technical Specs Grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-[#EFE8DF] border border-[#231915]/8">
@@ -423,8 +474,15 @@ export const CoffeeShowcase: React.FC<CoffeeShowcaseProps> = ({
                         <Flame size={12} aria-hidden="true" />
                         Torra
                       </p>
-                      <p className="text-sm font-semibold text-[#231915] mt-1">
-                        {selectedLot.roastLevel.replace('Torra ', '')}
+                      <p className="text-sm font-semibold text-[#231915] mt-1 inline-flex items-center gap-1.5">
+                        <span
+                          className="w-2.5 h-2.5 rounded-full inline-block shrink-0"
+                          style={{ backgroundColor: selectedLot.roastColorHex }}
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {selectedLot.roastLevel.replace('Torra ', '')}
+                        </span>
                       </p>
                     </div>
                   </div>

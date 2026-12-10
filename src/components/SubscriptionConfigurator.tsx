@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Check, Package, Sparkles, X } from 'lucide-react';
+import { Check, Coffee, X } from 'lucide-react';
 
 type Frequency = 'Mensal' | 'Quinzenal';
 type GrindOption =
@@ -256,17 +256,29 @@ export const SubscriptionConfigurator: React.FC = () => {
                     Assinatura Aurora
                   </h3>
                 </div>
+
+                {/* Miniature Craft Coffee Bag Visual Preview */}
                 <motion.div
-                  key={`pkg-${weight}-${frequency}`}
-                  initial={{ rotate: -8, scale: 0.9 }}
+                  key={`bag-${weight}-${frequency}`}
+                  initial={{ rotate: -6, scale: 0.92 }}
                   animate={{ rotate: 0, scale: 1 }}
                   transition={{ type: 'spring', stiffness: 360, damping: 20 }}
+                  className="shrink-0 w-16 h-20 rounded-lg bg-[#231915] p-1.5 flex flex-col justify-between shadow-md border border-[#D99B52]/30"
+                  aria-hidden="true"
                 >
-                  <Package
-                    size={22}
-                    className="text-[#C25934] shrink-0"
-                    aria-hidden="true"
-                  />
+                  <div className="h-2.5 w-full rounded-[2px] bg-[#C25934] flex items-center justify-center">
+                    <span className="text-[5.5px] font-bold tracking-widest text-[#F7F3EE]">
+                      AURORA
+                    </span>
+                  </div>
+                  <div className="bg-[#F7F3EE] rounded-[3px] px-1 py-1.5 text-center space-y-0.5">
+                    <span className="block font-serif text-[7px] font-semibold text-[#231915] leading-none">
+                      Cerrado
+                    </span>
+                    <span className="block font-mono text-[8px] font-semibold text-[#C25934] leading-none tabular-nums">
+                      {weight}
+                    </span>
+                  </div>
                 </motion.div>
               </div>
 
@@ -409,7 +421,7 @@ export const SubscriptionConfigurator: React.FC = () => {
                     transition={{ type: 'spring', stiffness: 380, damping: 18 }}
                     className="w-11 h-11 rounded-xl bg-[#C25934]/12 text-[#C25934] flex items-center justify-center relative z-10"
                   >
-                    <Sparkles size={20} aria-hidden="true" />
+                    <Coffee size={20} aria-hidden="true" />
                   </motion.div>
                 </div>
 

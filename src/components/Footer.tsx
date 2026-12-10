@@ -109,7 +109,15 @@ export const Footer: React.FC = () => {
                   strokeWidth="1.8"
                   strokeLinecap="round"
                 />
-                <circle cx="40" cy="33" r="5" fill="#D99B52" />
+                <g transform="translate(40 31) rotate(-18)">
+                  <ellipse cx="0" cy="0" rx="6.5" ry="9" fill="#D99B52" />
+                  <path
+                    d="M0 -7.5 C-2 -2, 2 2, 0 7.5"
+                    stroke="#1F1713"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                </g>
                 <text
                   x="40"
                   y="56"

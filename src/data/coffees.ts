@@ -6,12 +6,16 @@ export type SensoryCategory =
 
 export type BrewMethodId = 'v60' | 'french_press' | 'aeropress' | 'moka';
 
+export type RoastTone = 'clara' | 'media-clara' | 'media' | 'media-escura';
+
 export interface CoffeeLot {
   id: string;
   lotCode: string;
   region: string;
   cultivar: string;
   title: string;
+  image: string;
+  imageAlt: string;
   sensoryNotes: [string, string, string];
   categories: Exclude<SensoryCategory, 'Todos'>[];
   altitude: string;
@@ -19,7 +23,8 @@ export interface CoffeeLot {
   process: string;
   scaScore: number;
   roastLevel: string;
-  roastTone: 'clara' | 'media-clara' | 'media' | 'media-escura';
+  roastTone: RoastTone;
+  roastColorHex: string;
   harvest: string;
   producer: string;
   farm: string;
@@ -43,6 +48,13 @@ export const SENSORY_FILTERS: SensoryCategory[] = [
   'Doce & Equilibrado',
 ];
 
+export const ROAST_SCALE: { tone: RoastTone; label: string; color: string }[] = [
+  { tone: 'clara', label: 'Clara', color: '#9C6B43' },
+  { tone: 'media-clara', label: 'Média-Clara', color: '#7D4E2D' },
+  { tone: 'media', label: 'Média', color: '#5A341C' },
+  { tone: 'media-escura', label: 'Média-Escura', color: '#3B2012' },
+];
+
 export const COFFEE_LOTS: CoffeeLot[] = [
   {
     id: 'serra-do-salitre',
@@ -50,6 +62,9 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     region: 'Serra do Salitre',
     cultivar: 'Catuaí Vermelho',
     title: 'Serra do Salitre — Catuaí Vermelho',
+    image: '/src/assets/images/lot_catuai_vermelho_1796872264952.jpg',
+    imageAlt:
+      'Extração de café especial em jarra de vidro com grãos torrados, favo de mel silvestre e casca de tangerina fresca',
     sensoryNotes: ['Mel silvestre', 'Tangerina', 'Caramelo'],
     categories: ['Frutado & Floral', 'Doce & Equilibrado'],
     altitude: '1.220m',
@@ -58,6 +73,7 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     scaScore: 88,
     roastLevel: 'Torra Média-Clara',
     roastTone: 'media-clara',
+    roastColorHex: '#7D4E2D',
     harvest: 'Safra 2026',
     producer: 'Família Rezende',
     farm: 'Fazenda Alto da Serra',
@@ -81,6 +97,9 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     region: 'Chapadão de Ferro',
     cultivar: 'Bourbon Amarelo',
     title: 'Chapadão de Ferro — Bourbon Amarelo',
+    image: '/src/assets/images/lot_bourbon_amarelo_1796872266326.jpg',
+    imageAlt:
+      'Xícara escura de café com crema dourada cercada por grãos torrados de Bourbon Amarelo, chocolate meio amargo e avelãs',
     sensoryNotes: ['Chocolate meio amargo', 'Avelã', 'Rapadura'],
     categories: ['Chocolate & Caramelo'],
     altitude: '1.180m',
@@ -89,6 +108,7 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     scaScore: 87.5,
     roastLevel: 'Torra Média',
     roastTone: 'media',
+    roastColorHex: '#5A341C',
     harvest: 'Safra 2026',
     producer: 'Helena & Mateus Prado',
     farm: 'Sítio Pedra Alta',
@@ -112,6 +132,9 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     region: 'Alto Paranaíba',
     cultivar: 'Gesha Reserva',
     title: 'Alto Paranaíba — Gesha Reserva',
+    image: '/src/assets/images/lot_gesha_reserva_1796872265730.jpg',
+    imageAlt:
+      'Jarra de vidro com café filtrado dourado de Gesha Reserva, grãos de torra clara, flores de jasmim e fatia de pêssego branco',
     sensoryNotes: ['Jasmim', 'Pêssego branco', 'Chá preto'],
     categories: ['Frutado & Floral'],
     altitude: '1.300m',
@@ -120,6 +143,7 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     scaScore: 90,
     roastLevel: 'Torra Clara',
     roastTone: 'clara',
+    roastColorHex: '#9C6B43',
     harvest: 'Micro-safra 2026',
     producer: 'Sérgio Alvarenga',
     farm: 'Estância Neblina',
@@ -143,6 +167,9 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     region: 'Vale das Águas',
     cultivar: 'Mundo Novo',
     title: 'Vale das Águas — Mundo Novo',
+    image: '/src/assets/images/lot_mundo_novo_1796872266908.jpg',
+    imageAlt:
+      'Xícara de cerâmica escura com café encorpado de crema acobreada, grãos Mundo Novo, açúcar mascavo, nozes e fava de baunilha',
     sensoryNotes: ['Açúcar mascavo', 'Nozes', 'Baunilha'],
     categories: ['Doce & Equilibrado', 'Chocolate & Caramelo'],
     altitude: '1.150m',
@@ -151,6 +178,7 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     scaScore: 86.5,
     roastLevel: 'Torra Média-Escura',
     roastTone: 'media-escura',
+    roastColorHex: '#3B2012',
     harvest: 'Safra 2026',
     producer: 'Cooperativa Nascente',
     farm: 'Fazenda Vale das Águas',

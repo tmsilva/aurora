@@ -658,7 +658,7 @@ export const BrewGuide: React.FC<BrewGuideProps> = ({
                 </div>
               </div>
 
-              {/* Granulometry Visual Indicator */}
+              {/* Granulometry Visual Indicator with Coffee Grind Particle Texture */}
               <div className="pt-5 border-t border-[#F7F3EE]/10 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#EFE8DF]/80">
@@ -672,16 +672,9 @@ export const BrewGuide: React.FC<BrewGuideProps> = ({
                 <div className="grid grid-cols-5 gap-1.5">
                   {GRIND_SCALE_LABELS.map((item) => {
                     const isSelected = item.level === recipe.method.grindLevel;
-                    const dotSize =
-                      item.level === 1
-                        ? 'w-1 h-1'
-                        : item.level === 2
-                          ? 'w-1.5 h-1.5'
-                          : item.level === 3
-                            ? 'w-2 h-2'
-                            : item.level === 4
-                              ? 'w-2.5 h-2.5'
-                              : 'w-3 h-3';
+                    const particleColor = isSelected ? '#D99B52' : '#EFE8DF';
+                    const particleOpacity = isSelected ? 0.95 : 0.42;
+
                     return (
                       <motion.div
                         key={item.level}
@@ -700,24 +693,58 @@ export const BrewGuide: React.FC<BrewGuideProps> = ({
                             : 'bg-[#1F1713]/70 border-[#F7F3EE]/8 text-[#EFE8DF]/45'
                         }`}
                       >
-                        <div className="h-4 flex items-center justify-center mb-1 gap-0.5">
-                          <motion.span
-                            animate={
-                              isSelected ? { scale: [1, 1.25, 1] } : { scale: 1 }
-                            }
-                            transition={
-                              isSelected
-                                ? {
-                                    duration: 2.2,
-                                    repeat: Infinity,
-                                    ease: 'easeInOut',
-                                  }
-                                : undefined
-                            }
-                            className={`rounded-full ${dotSize} ${
-                              isSelected ? 'bg-[#D99B52]' : 'bg-[#EFE8DF]/35'
-                            }`}
-                          />
+                        <div className="h-5 flex items-center justify-center mb-1">
+                          <svg
+                            viewBox="0 0 36 20"
+                            className="w-8 h-4"
+                            aria-hidden="true"
+                          >
+                            {item.level === 1 && (
+                              <g fill={particleColor} fillOpacity={particleOpacity}>
+                                <circle cx="8" cy="12" r="1" />
+                                <circle cx="12" cy="9" r="0.9" />
+                                <circle cx="15" cy="13" r="1" />
+                                <circle cx="18" cy="10" r="0.9" />
+                                <circle cx="21" cy="13" r="1" />
+                                <circle cx="24" cy="9" r="0.9" />
+                                <circle cx="27" cy="12" r="1" />
+                                <circle cx="14" cy="7" r="0.8" />
+                                <circle cx="22" cy="7" r="0.8" />
+                              </g>
+                            )}
+                            {item.level === 2 && (
+                              <g fill={particleColor} fillOpacity={particleOpacity}>
+                                <circle cx="9" cy="12" r="1.4" />
+                                <circle cx="14" cy="8" r="1.3" />
+                                <circle cx="18" cy="13" r="1.4" />
+                                <circle cx="23" cy="9" r="1.3" />
+                                <circle cx="27" cy="12" r="1.4" />
+                                <circle cx="19" cy="7" r="1.2" />
+                              </g>
+                            )}
+                            {item.level === 3 && (
+                              <g fill={particleColor} fillOpacity={particleOpacity}>
+                                <circle cx="10" cy="12" r="1.9" />
+                                <circle cx="16" cy="8" r="1.8" />
+                                <circle cx="21" cy="13" r="1.9" />
+                                <circle cx="26" cy="9" r="1.7" />
+                              </g>
+                            )}
+                            {item.level === 4 && (
+                              <g fill={particleColor} fillOpacity={particleOpacity}>
+                                <rect x="8" y="9" width="4.2" height="3.8" rx="1.2" transform="rotate(-12 10 11)" />
+                                <rect x="16" y="7" width="4.4" height="4" rx="1.3" transform="rotate(18 18 9)" />
+                                <rect x="23" y="10" width="4.2" height="3.8" rx="1.2" transform="rotate(-8 25 12)" />
+                              </g>
+                            )}
+                            {item.level === 5 && (
+                              <g fill={particleColor} fillOpacity={particleOpacity}>
+                                <rect x="7" y="8" width="5.5" height="5" rx="1.5" transform="rotate(-15 10 10)" />
+                                <rect x="16" y="7" width="5.8" height="5.2" rx="1.6" transform="rotate(20 19 9)" />
+                                <rect x="24" y="9" width="5.2" height="4.8" rx="1.4" transform="rotate(-10 26 11)" />
+                              </g>
+                            )}
+                          </svg>
                         </div>
                         <span className="block text-[10px] font-medium leading-tight truncate">
                           {item.label}
